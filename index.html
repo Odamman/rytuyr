@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Strike 3D</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts for Modern Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Main UI Blocker (Menu Container) -->
+    <div id="blocker">
+
+        <!-- Main / Pause Screen -->
+        <div id="instructions" class="menu-panel">
+            <h1 class="neon-title" id="menuTitle">NEON STRIKE</h1>
+            <div class="stats-box">
+                <p>Eng yuqori rekord: <span id="highScoreMain" class="text-highlight">0</span></p>
+                <p id="currentScoreInfo" style="display:none;">Joriy hisob: <span id="currentScore"
+                        class="text-highlight">0</span></p>
+            </div>
+
+            <button id="playBtn" class="neon-btn">
+                <span class="btn-text">O'YINNI BOSHLASH</span>
+                <span class="btn-glitch"></span>
+            </button>
+
+            <div class="controls-info">
+                <p><b>W/A/S/D</b> - Yurish | <b>SHIFT</b> - Yugurish | <b>CTRL</b> - O'tirish</p>
+                <p><b>SPACE</b> - Sakrash | <b>1 / 2</b> - Qurollar | <b>R</b> - O'qlash</p>
+            </div>
+        </div>
+
+        <!-- Death / Game Over Screen -->
+        <div id="deathScreen" class="menu-panel" style="display: none;">
+            <h1 class="neon-title death-title">VAFOT ETDINGIZ</h1>
+
+            <div class="stats-box death-stats">
+                <div class="stat-row">
+                    <span>O'ldirilgan botlar:</span>
+                    <span id="finalScore" class="text-highlight">0</span>
+                </div>
+                <div class="stat-row" id="newRecordAlert" style="display:none;">
+                    <span class="pulse-text">YANGI REKORD!</span>
+                </div>
+            </div>
+
+            <button id="restartBtn" class="neon-btn">
+                <span class="btn-text">QAYTA BOSHLASH</span>
+            </button>
+        </div>
+
+    </div>
+
+    <div id="crosshair">
+        <div class="ch-line ch-top"></div>
+        <div class="ch-line ch-bottom"></div>
+        <div class="ch-line ch-left"></div>
+        <div class="ch-line ch-right"></div>
+        <div class="ch-dot"></div>
+    </div>
+
+    <div id="hud">
+        <div class="hud-item health">
+            <div class="hud-icon">❤️</div>
+            <div class="hud-value"><span id="healthValue">100</span></div>
+        </div>
+        <div class="hud-item weapon">
+            <div class="hud-icon">🔫</div>
+            <div class="hud-value"><span id="weaponName">AK-47</span></div>
+        </div>
+        <div class="hud-item ammo">
+            <div class="hud-icon">⚡</div>
+            <div class="hud-value"><span id="ammoValue">30</span></div>
+        </div>
+        <div class="hud-item score">
+            <div class="hud-icon">☠️</div>
+            <div class="hud-value"><span id="scoreValue">0</span></div>
+        </div>
+        <div class="hud-item stance stance-container">
+            <span id="stanceValue">🚶 YURISH</span>
+        </div>
+    </div>
+
+    <div id="damage-overlay"></div>
+
+    <!-- Import maps polyfill -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
